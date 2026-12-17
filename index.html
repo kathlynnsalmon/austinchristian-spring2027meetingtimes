@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring 2027 Meeting Times / Austin Christian University</title>
+<meta name="description" content="Pick the spring 2027 meeting times that work for you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFEF1; --bg-2:#F3EEDA; --card:#fffffa; --ink:#1F303E; --ink-2:#55626c; --line:#e2dabd;
+  --red:#976331; --wine:#1F303E; --rose:#976331; --pink:#c9a781; --blush:#f0e4d3; --petal:#f5efdf;
+  --r:26px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[hidden]{display:none !important}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px;position:relative}
+.mono{font-family:"Courier New",Courier,monospace;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:inline-flex;align-items:center;gap:10px}
+.mono::before{content:"";width:7px;height:7px;background:currentColor;display:inline-block;flex:none}
+.tall{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:1.12;color:var(--red)}
+.rainbow .ch{display:inline-block}
+.pop .ch{opacity:0;transform:translateY(40px);animation:pop .7s cubic-bezier(.2,.9,.25,1.2) forwards;animation-delay:var(--d)}
+@keyframes pop{to{opacity:1;transform:translateY(0)}}
+
+/* top bar */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;pointer-events:none}
+.top .bar{display:flex;justify-content:space-between;align-items:center;padding:18px 24px 0;max-width:1320px;margin:0 auto}
+.glass{background:rgba(255,254,241,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7)}
+.logo{pointer-events:auto;padding:5px;border-radius:999px;display:flex}
+.logo .rs{width:46px;height:46px;border-radius:50%;display:block}
+.pct{pointer-events:auto;font-family:"Courier New",Courier,monospace;font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:11px 16px;border-radius:999px;color:var(--ink-2)}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60}
+.progress span{display:block;height:100%;width:0;transition:width .4s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,var(--pink),var(--rose),var(--red))}
+
+/* sparkles */
+.confetti{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.cf{position:absolute}
+
+/* hero */
+.hero{position:relative;padding:140px 0 24px;text-align:center;overflow:hidden}
+.hero .wrap{max-width:1000px;z-index:1}
+.hero .mono{margin-bottom:22px}
+.hero h1{font-size:clamp(58px,10.4vw,136px)}.hero .wrap{max-width:1180px}.fbig{text-align:center}
+.hero .sub{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(24px,3vw,34px);color:var(--wine);margin-top:18px;animation:rise 1s .5s cubic-bezier(.2,.8,.2,1) both}
+.hero .lede{font-weight:400;font-size:clamp(18px,1.9vw,21px);color:var(--ink-2);max-width:580px;margin:22px auto 0;animation:rise 1s .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.preview{display:block;width:fit-content;margin:0 auto 30px;font-size:11px;letter-spacing:.12em;background:var(--blush);color:var(--wine);padding:8px 12px;border-radius:8px}
+
+/* sections */
+.part{padding:46px 0 10px}
+.part-head{margin-bottom:26px;text-align:center}
+.part-head h2{font-size:clamp(40px,6vw,68px);margin-top:12px}
+.part:first-child{padding-top:34px}
+.part:first-child .part-head{width:100vw;max-width:1180px;position:relative;left:50%;transform:translateX(-50%);padding:0 24px;text-align:center}
+.part:first-child .part-head h2{margin-top:0;white-space:nowrap;font-size:min(6vw,72px)}
+
+/* question cards */
+.q{position:relative;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:28px 28px 26px;margin:0 0 14px;min-width:0;transition:border-color .25s, box-shadow .25s}
+.q .title{display:block;font-weight:500;font-size:18.5px;line-height:1.4;padding-right:90px}
+.q .hint{color:var(--ink-2);font-weight:400;font-size:15px;margin-top:4px}
+.q .chips,.q .field{margin-top:18px}
+.req{color:var(--red)}
+.q::after{content:"to do";position:absolute;top:24px;right:22px;font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:var(--bg);color:var(--ink-2)}
+.q.answered{border-color:var(--pink)}
+.q.answered::after{content:"done";background:var(--blush);color:var(--wine)}
+.q.missing{border:2px solid var(--red);box-shadow:0 18px 40px rgba(31,48,62,.12)}
+.q.missing::after{content:"needed";background:var(--red);color:#fff}
+.q.follow{margin-left:34px;background:rgba(255,255,255,.6);border:1.5px dashed var(--line)}
+.q.follow.answered{background:var(--card);border-style:solid;border-width:1px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{font-size:15px;font-weight:400;padding:10px 18px;border-radius:999px;cursor:pointer;background:var(--bg);color:var(--ink);border:1px solid var(--line);transition:background .2s,color .2s,border-color .2s;user-select:none}
+.chips label:hover{border-color:var(--pink)}
+.chips input:checked + label{background:var(--red);color:#fff;border-color:var(--red)}
+.chips input:focus-visible + label{outline:2px solid var(--rose);outline-offset:3px}
+
+/* roles */
+.roles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.roles label{border-radius:20px;padding:22px 22px 20px;background:var(--petal);border-color:transparent;display:flex;flex-direction:column;gap:6px;text-align:left;min-height:0;color:var(--ink)}
+.roles label .big{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;line-height:1;color:var(--red)}
+.roles label .txt{display:flex;flex-direction:column;gap:2px}
+.roles label b{font-weight:500;font-size:15px;letter-spacing:.02em}
+.roles label small{font-weight:400;font-size:14px;color:var(--ink-2)}
+.roles input:checked + label{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 18px 40px rgba(31,48,62,.2)}
+.roles input:checked + label .big{color:#fff}
+.roles input:checked + label small{color:#f8dfe2}
+
+/* scale */
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.scale label{text-align:center;padding:12px 0;border-radius:16px;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;line-height:1.1}
+.scale-ends{display:flex;justify-content:space-between;margin-top:10px}
+.scale-ends span{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+
+/* inputs */
+textarea,input[type=text],input[type=number]{width:100%;font:16px Arial,Helvetica,sans-serif;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 15px;outline:none;transition:border .2s,background .2s}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+textarea:focus,input:focus{border-color:var(--rose);background:#fff}
+input[type=number]{max-width:170px}
+
+/* verse */
+.verse{max-width:700px;margin:0 auto;text-align:center;padding:90px 0 80px}
+.verse q{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,3.6vw,40px);line-height:1.3;color:var(--wine);quotes:"\201C" "\201D"}
+.verse .ref{margin-top:22px;display:flex;justify-content:center}
+
+/* finish card */
+.finish{border-radius:36px;background:var(--red);color:#fff;padding:72px 56px;position:relative;overflow:hidden;text-align:center;margin-bottom:110px}
+.finish .mono{color:var(--blush)}
+.finish h2{font-size:clamp(50px,7vw,84px);margin-top:16px;position:relative;z-index:1;color:#fff}
+.finish p{font-weight:400;font-size:18px;color:#f3d6da;max-width:460px;margin:16px auto 0;position:relative;z-index:1}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--blush);color:var(--wine);font-family:"Courier New",Courier,monospace;font-weight:600;font-size:14px;letter-spacing:.2em;text-transform:uppercase;padding:20px 44px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.18);transition:transform .2s,background .2s;border:0;cursor:pointer;position:relative;z-index:2}
+.cta:hover{transform:translateY(-2px);background:#fff}
+.finish .cta{margin-top:34px;min-width:min(100%,320px)}
+.cta:disabled{opacity:.7;cursor:wait}
+.su-err{display:block;width:fit-content;margin:18px auto 0;background:var(--blush);color:var(--wine);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:500;position:relative;z-index:1}
+
+/* thanks */
+.thanks{background:var(--card);border:1px solid var(--line);border-radius:40px;padding:84px 40px;text-align:center;position:relative;overflow:hidden;margin:20px 0 110px}
+.thanks h2{font-size:clamp(60px,10vw,120px);position:relative;z-index:1}
+.thanks p{font-weight:400;font-size:20px;line-height:1.6;color:var(--ink-2);max-width:540px;margin:22px auto 0;position:relative;z-index:1}
+.thanks .love{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:28px;margin-top:22px;color:var(--rose);position:relative;z-index:1}
+
+/* footer */
+footer{padding:56px 0 46px;border-top:1px solid var(--line);background:var(--bg-2)}
+footer .wrap{display:flex;justify-content:center;max-width:1100px}
+.fbig{font-size:clamp(48px,6vw,76px)}
+
+@media (max-width:700px){
+  .hero{padding:110px 0 10px}
+  .part:first-child .part-head h2{white-space:normal;font-size:46px}
+  .roles{grid-template-columns:1fr}
+  .roles label{min-height:0;padding:18px 20px}
+  .roles label .big{font-size:30px}
+  .q{padding:22px 20px}
+  .q .title{padding-right:0;padding-top:26px}
+  .q::after{top:16px;left:20px;right:auto}
+  .q.follow{margin-left:14px}
+  .scale{gap:6px}
+  .finish{padding:56px 22px;border-radius:30px}
+  .thanks{padding:56px 22px;border-radius:30px}
+  .logo{font-size:22px}
+  .logo .rs{width:40px;height:40px}
+  .hero .sub{font-size:22px}
+  .hero .confetti,.thanks .confetti{display:none}
+  }
+@media (prefers-reduced-motion:reduce){.pop .ch{animation:none;opacity:1;transform:none}.hero .sub,.hero .lede{animation:none}}
+
+.q .title{font-weight:700;font-size:18px}
+.pct,.q::after,.scale-ends span{font-weight:700;letter-spacing:.08em}
+.q:not(.needed)::after{content:"optional"}.q.answered::after,.q.needed.answered::after{content:"done"}
+.roles label .big{font-size:27px;line-height:1.15;color:var(--ink)}
+.roles input:checked + label,.chips input:checked + label{background:#1F303E;border-color:#1F303E;color:#FFFEF1}
+.roles input:checked + label .big{color:#FFFEF1}.roles input:checked + label small{color:#eadfcb}
+.q.missing{border-color:#B41D26}.q.missing::after,.q.needed.missing::after{content:"needed";background:#B41D26;color:#fff}
+.req{color:#B41D26}
+.roles label:last-child{grid-column:auto}
+.scale label{font-size:22px;padding:13px 0}
+.finish{background:#1F303E}.finish p{color:#e9e3cf}.finish .mono{color:#d9b48c}.cta{background:#976331;color:#FFFEF1}.cta:hover{background:#b07a43}
+.verse{padding:70px 0 60px}.verse .ccc{font-family:Anton,Impact,sans-serif;font-size:clamp(34px,6vw,60px);line-height:1.2;text-transform:uppercase;color:var(--ink)}.verse .ccc span{display:block}.verse .ccc span:nth-child(2){color:#976331}
+.thanks h2{font-size:clamp(54px,9vw,104px)}.thanks .love{font-size:22px;color:#976331}
+.hero .sub{letter-spacing:.02em;color:#976331}
+#pct{font-size:12px}
+@media (max-width:700px){.roles label .big{font-size:24px}.hero .sub{font-size:22px}.hero .lede{font-size:17px}.part:first-child .part-head h2{font-size:40px}}
+.hero .wrap{max-width:1240px}.hero h1{font-size:clamp(54px,9.4vw,124px)}
+@media (min-width:701px){.roles label:last-child{grid-column:1 / -1}}
+.chips{flex-direction:column;align-items:stretch}.chips label{text-align:left;font-size:17px;padding:14px 18px}
+</style>
+</head>
+<body>
+
+<div class="progress"><span id="bar"></span></div>
+<div class="top"><div class="bar">
+  <span class="logo glass"><img class="rs" alt="ACU" src="data:image/png;base64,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"></span>
+  <span class="pct glass" id="pct">0% done</span>
+</div></div>
+
+<header class="hero">
+  <div class="confetti" data-confetti="18" data-seed="3"></div>
+  <div class="wrap">
+    <h1 class="tall rainbow pop" data-seed="1">Spring Meeting Times</h1>
+    <p class="sub">Student Leadership 2027</p>
+    <p class="lede">Help us set spring meetings that work for everyone. Add your name, pick your team, then check every time you can make. It takes about 2 minutes.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <span class="preview" id="previewNote" hidden>PREVIEW MODE · ANSWERS ARE NOT SAVED YET</span>
+  <form id="survey" novalidate></form>
+
+  <div id="finish" hidden>
+    <div class="verse"><div class="ccc"><span>Know Christ.</span><span>Develop Craft.</span><span>Influence Culture.</span></div></div>
+    <div class="finish">
+      <div class="confetti" data-confetti="16" data-seed="44"></div>
+      <div class="mono" style="position:relative;z-index:1">All done?</div>
+      <h2 class="tall">Send it over!</h2>
+      <p>Katie and Noah will pick the times that work for the most people.</p>
+      <button type="button" class="cta submit">Send my answers</button>
+      <span class="su-err" id="err" hidden></span>
+    </div>
+  </div>
+
+  <section id="thanks" hidden aria-live="polite">
+    <div class="thanks">
+      <div class="confetti" data-confetti="22" data-seed="12"></div>
+      <div class="mono" style="position:relative;z-index:1">Sent</div>
+      <h2 class="tall rainbow pop" data-seed="4">Thank you!</h2>
+      <p>Your times are in. We will send out the spring schedule soon.</p>
+      <div class="love">Katie + Noah</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbig tall rainbow" data-seed="2">Go Bronze, Go Blue</div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   SETUP: your Google Apps Script web app URL.
+   Leave it blank and the page runs in preview mode.
+   ============================================================ */
+const SHEET_ENDPOINT = "";
+
+/* ---------- Question setup ----------
+   type: text | textarea | number | single | multi | scale | roles
+   show: (a) => true/false, where a holds the answers so far
+   label is also the column header in the Sheet
+--------------------------------------- */
+/* =====================================================
+   MEETING TIME OPTIONS. Edit these two lists to change the times.
+   Keep "None of these work" last.
+   ===================================================== */
+const ALL_TEAM_TIMES = [
+  "Tuesday 12:30 to 1:30 PM",
+  "Tuesday 1:00 to 2:00 PM",
+  "Thursday 12:30 to 1:30 PM",
+  "Monday 11:45 AM to 12:45 PM",
+  "None of these work",
+];
+const JUICE_TIMES = [
+  "Tuesday 11:45 AM to 12:15 PM",
+  "Tuesday 2:30 to 3:00 PM",
+  "Wednesday 11:45 AM to 12:15 PM",
+  "Monday 12:00 to 12:30 PM",
+  "None of these work",
+];
+
+const ROLE = { team:"Company All Team", juice:"JUICE", both:"Both" };
+const inTeam = a => a.role === ROLE.team || a.role === ROLE.both;
+const inJuice = a => a.role === ROLE.juice || a.role === ROLE.both;
+const hasRole = a => !!a.role;
+const pickedNone = id => a => Array.isArray(a[id]) && a[id].includes("None of these work");
+
+const SECTIONS = [
+  { title:"Who are you?", noNum:true, questions:[
+    { id:"name", label:"Name", type:"text", required:true, prompt:"First and last name" },
+    { id:"role", label:"Group", type:"roles", required:true,
+      prompt:"Which meeting are you picking times for?", hint:"In both? Pick Both and you\u2019ll see both sets of times.",
+      options:Object.values(ROLE) },
+  ]},
+  { title:"Company all team", show:inTeam, questions:[
+    { id:"teamTimes", label:"All Team Times", type:"multi", required:true,
+      prompt:"Check every time you can make for company all team", hint:"One hour, every week.", options:ALL_TEAM_TIMES },
+  ]},
+  { title:"Juice", show:inJuice, questions:[
+    { id:"juiceTimes", label:"JUICE Times", type:"multi", required:true,
+      prompt:"Check every time you can make for JUICE", hint:"Thirty minutes, every week.", options:JUICE_TIMES },
+  ]},
+  { title:"Anything else", show:hasRole, questions:[
+    { id:"other", label:"Other Times That Work", type:"textarea",
+      prompt:"If none of these work, or you have a better idea, tell us what times would.",
+      hint:"Class times you\u2019re locked into are helpful too." },
+  ]},
+];
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const COLORS = ["#1F303E","#976331","#1F303E","#0834B7","#976331"];
+const PAIRS = [["#fbe3dc","#b4553f"],["#fcefd9","#a76f22"],["#e3edf4","#3a5a70"],["#e5f0e6","#3c6a42"],["#fde6e5","#b85f5b"],["#eef0e4","#5d6b2f"]];
+const ROLE_ART = { [ROLE.team]:["company all team","Hosts, co-hosts and officers."], [ROLE.juice]:["juice","The Experience Team."], [ROLE.both]:["both","You\u2019re on company leadership and JUICE."] };
+
+/* ---------- Render ---------- */
+const form = $("#survey");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const textOf = (p, a) => typeof p === "function" ? p(a) : p;
+let qCount = 0;
+
+function questionHTML(q){
+  const star = q.required ? ' <span class="req">*</span>' : "";
+  const hint = q.hint ? `<p class="hint">${esc(q.hint)}</p>` : "";
+  const title = `<span class="title" data-prompt="${q.id}">${esc(textOf(q.prompt, {}))}${star}</span>`;
+  const off = qCount++;
+  let body = "";
+  if (q.type === "text") body = `<div class="field"><input type="text" name="${q.id}" aria-label="${esc(q.label)}"></div>`;
+  if (q.type === "number") body = `<div class="field"><input type="number" min="0" inputmode="numeric" name="${q.id}" aria-label="${esc(q.label)}"></div>`;
+  if (q.type === "textarea") body = `<div class="field"><textarea name="${q.id}" aria-label="${esc(q.label)}"></textarea></div>`;
+  if (["single","multi","roles","scale"].includes(q.type)){
+    const kind = q.type === "multi" ? "checkbox" : "radio";
+    const opts = q.type === "scale" ? ["1","2","3","4","5"] : q.options;
+    const cls = q.type === "scale" ? "chips scale" : q.type === "roles" ? "chips roles" : "chips";
+    body = `<div class="${cls}">` + opts.map((o,i) => {
+      const [pb,pc] = PAIRS[(q.type === "scale" ? i : i + off) % PAIRS.length];
+      let inner = esc(o);
+      if (q.type === "roles"){
+        const [word, desc] = ROLE_ART[o];
+        inner = `<span class="big">${esc(word)}</span><span class="txt"><small>${esc(desc)}</small></span>`;
+      }
+      return `<input type="${kind}" name="${q.id}" id="${q.id}_${i}" value="${esc(o)}"><label for="${q.id}_${i}" style="--pb:${pb};--pc:${pc}">${inner}</label>`;
+    }).join("") + `</div>`;
+    if (q.type === "scale") body += `<div class="scale-ends"><span>${esc(q.ends[0])}</span><span>${esc(q.ends[1])}</span></div>`;
+  }
+  return `<fieldset class="q${q.follow ? " follow" : ""}${q.required ? " needed" : ""}" data-q="${q.id}"><legend hidden>${esc(q.label)}</legend>${title}${hint}${body}</fieldset>`;
+}
+
+form.innerHTML = SECTIONS.map((s, si) =>
+  `<section class="part" data-section="${si}"><div class="part-head"><div class="mono" data-num></div><h2 class="tall rainbow" data-seed="${si * 3 + 1}">${esc(s.title)}</h2></div>` +
+  s.questions.map(questionHTML).join("") + `</section>`
+).join("");
+
+
+function rainbow(el, seed = 1, animate = false){
+  let i = 0;
+  const walk = node => {
+    if (node.nodeType === 3){
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(word => {
+        if (!word.trim()){ if (word) frag.appendChild(document.createTextNode(" ")); return; }
+        const w = document.createElement("span"); w.style.cssText = "display:inline-block;white-space:nowrap";
+        [...word].forEach(ch => {
+          const s = document.createElement("span"); s.className = "ch"; s.textContent = ch;
+          s.style.color = COLORS[(i * 3 + seed) % COLORS.length];
+          if (animate) s.style.setProperty("--d", (0.15 + i * 0.045) + "s");
+          w.appendChild(s); i++;
+        });
+        frag.appendChild(w);
+      });
+      node.replaceWith(frag);
+    } else if (node.nodeType === 1) [...node.childNodes].forEach(walk);
+  };
+  walk(el);
+}
+$$(".rainbow").forEach(el => rainbow(el, +(el.dataset.seed || 1), el.classList.contains("pop")));
+
+/* confetti */
+function rnd(seed){ let x = seed; return () => (x = (x * 9301 + 49297) % 233280) / 233280; }
+$$("[data-confetti]").forEach(box => {
+  const r = rnd(+box.dataset.seed || 7), n = +box.dataset.confetti;
+  for (let k = 0; k < n; k++){
+    const el = document.createElement("span"), kind = r(), c = COLORS[Math.floor(r() * COLORS.length)];
+    el.className = "cf";
+    el.style.left = (r() < .5 ? r() * 12 : 87 + r() * 10) + "%"; el.style.top = (r() * 92) + "%";
+    if (kind < .45){ const s = 8 + r() * 14; Object.assign(el.style, {width:s+"px", height:s+"px", borderRadius:"50%", background:c}); }
+    else if (kind < .8) Object.assign(el.style, {width:(18 + r() * 16)+"px", height:"8px", borderRadius:"6px", background:c, rotate:(r() * 180)+"deg"});
+    else el.innerHTML = `<svg width="20" height="20" viewBox="0 0 40 40"><path d="M20 0L24 16L40 20L24 24L20 40L16 24L0 20L16 16Z" fill="${c}"/></svg>`;
+    box.appendChild(el);
+  }
+});
+
+/* ---------- State ---------- */
+function answers(){
+  const a = {};
+  SECTIONS.forEach(s => s.questions.forEach(q => {
+    if (q.type === "multi"){
+      a[q.id] = [...form.querySelectorAll(`[name="${q.id}"]:checked`)].map(el => el.value);
+    } else if (["single","roles","scale"].includes(q.type)){
+      const el = form.querySelector(`[name="${q.id}"]:checked`); a[q.id] = el ? el.value : "";
+    } else {
+      a[q.id] = form.querySelector(`[name="${q.id}"]`).value.trim();
+    }
+  }));
+  return a;
+}
+const filled = v => Array.isArray(v) ? v.length > 0 : v !== "";
+
+function visibleQuestions(a){
+  const out = [];
+  SECTIONS.forEach(s => {
+    if (s.show && !s.show(a)) return;
+    s.questions.forEach(q => { if (!q.show || q.show(a)) out.push(q); });
+  });
+  return out;
+}
+
+function update(){
+  const a = answers();
+  let num = 0;
+  SECTIONS.forEach((s, si) => {
+    const sec = form.querySelector(`[data-section="${si}"]`);
+    const on = !s.show || s.show(a);
+    sec.hidden = !on;
+    const tag = sec.querySelector("[data-num]");
+    if (s.noNum) tag.hidden = true;
+    else if (on) tag.textContent = "part " + String(++num).padStart(2, "0");
+    s.questions.forEach(q => {
+      const el = form.querySelector(`[data-q="${q.id}"]`);
+      el.hidden = !(!q.show || q.show(a));
+      el.classList.toggle("answered", filled(a[q.id]));
+      if (filled(a[q.id])) el.classList.remove("missing");
+      if (typeof q.prompt === "function"){
+        const t = el.querySelector(`[data-prompt="${q.id}"]`);
+        t.firstChild.textContent = q.prompt(a);
+      }
+    });
+  });
+  document.getElementById("finish").hidden = !a.role;
+  const vis = visibleQuestions(a);
+  const done = vis.filter(q => filled(a[q.id])).length;
+  const pct = Math.round(done / vis.length * 100);
+  document.getElementById("bar").style.width = pct + "%";
+  document.getElementById("pct").textContent = pct + "% done";
+}
+form.addEventListener("input", update);
+form.addEventListener("change", update);
+update();
+
+if (!SHEET_ENDPOINT && !(window.google && google.script)) document.getElementById("previewNote").hidden = false;
+
+/* ---------- Submit ---------- */
+async function send(e){
+  if (e) e.preventDefault();
+  const a = answers();
+  const vis = visibleQuestions(a);
+  const err = document.getElementById("err");
+  const missing = vis.filter(q => q.required && !filled(a[q.id]));
+  if (missing.length){
+    missing.forEach(q => form.querySelector(`[data-q="${q.id}"]`).classList.add("missing"));
+    err.textContent = "A few questions marked * still need an answer.";
+    err.hidden = false;
+    form.querySelector(`[data-q="${missing[0].id}"]`).scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  err.hidden = true;
+
+  const row = { "Submitted": new Date().toLocaleString("en-US", {timeZone:"America/Chicago"}) };
+  vis.forEach(q => { const v = a[q.id]; row[q.label] = Array.isArray(v) ? v.join(", ") : v; });
+
+  const btn = document.querySelector(".submit");
+  btn.disabled = true; btn.textContent = "Sending...";
+  try{
+    if (window.google && google.script && google.script.run){
+      await new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no).saveAnswer(row));
+    } else if (SHEET_ENDPOINT){
+      const r = await fetch(SHEET_ENDPOINT, { method:"POST", body: JSON.stringify(row) });
+      if ((await r.text()).trim() !== "saved") throw new Error("not saved");
+    } else {
+      console.log("Preview mode, not saved:", row);
+    }
+    form.hidden = true; window.scrollTo(0,0);
+    document.getElementById("finish").hidden = true;
+    document.getElementById("previewNote").hidden = true;
+    document.getElementById("bar").style.width = "100%";
+    document.getElementById("pct").textContent = "100% done";
+    const t = document.getElementById("thanks");
+    t.hidden = false;
+    t.scrollIntoView({behavior:"smooth", block:"center"});
+  } catch(x){
+    btn.disabled = false; btn.textContent = "Send my answers";
+    err.textContent = "That didn't go through. Check your connection and send again.";
+    err.hidden = false;
+  }
+}
+form.addEventListener("submit", send);
+document.querySelector(".submit").addEventListener("click", send);
+</script>
+</body>
+</html>
