@@ -170,6 +170,7 @@ footer .wrap{display:flex;justify-content:center;max-width:1100px}
 .hero .wrap{max-width:1240px}.hero h1{font-size:clamp(54px,9.4vw,124px)}
 
 .chips{flex-direction:column;align-items:stretch}.chips label{text-align:left;font-size:17px;padding:14px 18px}
+.lede strong{color:var(--ink);font-weight:700}
 </style>
 </head>
 <body>
@@ -185,7 +186,7 @@ footer .wrap{display:flex;justify-content:center;max-width:1100px}
   <div class="wrap">
     <h1 class="tall rainbow pop" data-seed="1">Spring Meeting Times</h1>
     <p class="sub">Student Leadership 2027</p>
-    <p class="lede">Help us set spring meetings that work for everyone. Add your name, pick your team, then check every time you can make. It takes about 2 minutes.</p>
+    <p class="lede">Help us set spring meetings that work for everyone! Add your name, pick your team, then <strong>check every time you can make.</strong></p>
   </div>
 </header>
 
@@ -236,19 +237,16 @@ const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzPH3VMucQRiJRoj
 --------------------------------------- */
 /* =====================================================
    MEETING TIME OPTIONS. Edit these two lists to change the times.
-   Keep "None of these work" last.
    ===================================================== */
 const ALL_TEAM_TIMES = [
   "Tuesday 11:45 AM to 12:45 PM",
   "Thursday 11:45 AM to 12:45 PM",
-  "None of these work",
 ];
 const JUICE_TIMES = [
   "Monday 11:15 AM to 12:00 PM",
   "Monday 1:00 to 1:45 PM",
   "Monday 2:00 to 2:45 PM",
   "Monday 3:00 to 3:45 PM",
-  "None of these work",
 ];
 
 const ROLE = { team:"Company All Team", juice:"JUICE" };
@@ -263,8 +261,6 @@ const SECTIONS = [
     { id:"role", label:"Group", type:"roles", required:true,
       prompt:"Which meeting are you picking times for?", hint:"Pick one.",
       options:Object.values(ROLE) },
-    { id:"companyRole", label:"Company Role", type:"single", follow:true, required:true,
-      prompt:"What is your role in your company?", options:["Host & Co-Host","Officer"], show:inTeam },
   ]},
   { title:"Company all team", show:inTeam, questions:[
     { id:"teamTimes", label:"All Team Times", type:"multi", required:true,
@@ -275,15 +271,14 @@ const SECTIONS = [
       prompt:"Check every time you can make for JUICE", hint:"45 minutes, every Monday. We\u2019ll debrief the week\u2019s events here too.", options:JUICE_TIMES },
   ]},
   { title:"Anything else", show:hasRole, questions:[
-    { id:"other", label:"Other Times That Work", type:"textarea",
-      prompt:"If none of these work, or you have a better idea, tell us what times would.",
-      hint:"Class times you\u2019re locked into are helpful too." },
+    { id:"other", label:"Anything Else", type:"textarea", required:true,
+      prompt:"Anything else you want to say?" },
   ]},
 ];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const COLORS = ["#1F303E","#976331","#1F303E","#0834B7","#976331"];
 const PAIRS = [["#fbe3dc","#b4553f"],["#fcefd9","#a76f22"],["#e3edf4","#3a5a70"],["#e5f0e6","#3c6a42"],["#fde6e5","#b85f5b"],["#eef0e4","#5d6b2f"]];
-const ROLE_ART = { [ROLE.team]:["company all team","Hosts, co-hosts and officers."], [ROLE.juice]:["juice","The Experience Team."] };
+const ROLE_ART = { [ROLE.team]:["company all team","HOSTS, CO-HOSTS AND OFFICERS"], [ROLE.juice]:["juice","The Experience Team."] };
 
 /* ---------- Render ---------- */
 const form = $("#survey");
