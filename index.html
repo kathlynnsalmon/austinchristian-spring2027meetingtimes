@@ -168,7 +168,7 @@ footer .wrap{display:flex;justify-content:center;max-width:1100px}
 #pct{font-size:12px}
 @media (max-width:700px){.roles label .big{font-size:24px}.hero .sub{font-size:22px}.hero .lede{font-size:17px}.part:first-child .part-head h2{font-size:40px}}
 .hero .wrap{max-width:1240px}.hero h1{font-size:clamp(54px,9.4vw,124px)}
-@media (min-width:701px){.roles label:last-child{grid-column:1 / -1}}
+
 .chips{flex-direction:column;align-items:stretch}.chips label{text-align:left;font-size:17px;padding:14px 18px}
 </style>
 </head>
@@ -253,9 +253,9 @@ const JUICE_TIMES = [
   "None of these work",
 ];
 
-const ROLE = { team:"Company All Team", juice:"JUICE", both:"Both" };
-const inTeam = a => a.role === ROLE.team || a.role === ROLE.both;
-const inJuice = a => a.role === ROLE.juice || a.role === ROLE.both;
+const ROLE = { team:"Company All Team", juice:"JUICE" };
+const inTeam = a => a.role === ROLE.team;
+const inJuice = a => a.role === ROLE.juice;
 const hasRole = a => !!a.role;
 const pickedNone = id => a => Array.isArray(a[id]) && a[id].includes("None of these work");
 
@@ -263,8 +263,10 @@ const SECTIONS = [
   { title:"Who are you?", noNum:true, questions:[
     { id:"name", label:"Name", type:"text", required:true, prompt:"First and last name" },
     { id:"role", label:"Group", type:"roles", required:true,
-      prompt:"Which meeting are you picking times for?", hint:"In both? Pick Both and you\u2019ll see both sets of times.",
+      prompt:"Which meeting are you picking times for?", hint:"Pick one.",
       options:Object.values(ROLE) },
+    { id:"companyRole", label:"Company Role", type:"single", follow:true, required:true,
+      prompt:"What is your role in your company?", options:["Host & Co-Host","Officer"], show:inTeam },
   ]},
   { title:"Company all team", show:inTeam, questions:[
     { id:"teamTimes", label:"All Team Times", type:"multi", required:true,
@@ -283,7 +285,7 @@ const SECTIONS = [
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const COLORS = ["#1F303E","#976331","#1F303E","#0834B7","#976331"];
 const PAIRS = [["#fbe3dc","#b4553f"],["#fcefd9","#a76f22"],["#e3edf4","#3a5a70"],["#e5f0e6","#3c6a42"],["#fde6e5","#b85f5b"],["#eef0e4","#5d6b2f"]];
-const ROLE_ART = { [ROLE.team]:["company all team","Hosts, co-hosts and officers."], [ROLE.juice]:["juice","The Experience Team."], [ROLE.both]:["both","You\u2019re on company leadership and JUICE."] };
+const ROLE_ART = { [ROLE.team]:["company all team","Hosts, co-hosts and officers."], [ROLE.juice]:["juice","The Experience Team."] };
 
 /* ---------- Render ---------- */
 const form = $("#survey");
