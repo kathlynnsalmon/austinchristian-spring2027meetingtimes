@@ -239,17 +239,15 @@ const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbzPH3VMucQRiJRoj
    Keep "None of these work" last.
    ===================================================== */
 const ALL_TEAM_TIMES = [
-  "Tuesday 12:30 to 1:30 PM",
-  "Tuesday 1:00 to 2:00 PM",
-  "Thursday 12:30 to 1:30 PM",
-  "Monday 11:45 AM to 12:45 PM",
+  "Tuesday 11:45 AM to 12:45 PM",
+  "Thursday 11:45 AM to 12:45 PM",
   "None of these work",
 ];
 const JUICE_TIMES = [
-  "Tuesday 11:45 AM to 12:15 PM",
-  "Tuesday 2:30 to 3:00 PM",
-  "Wednesday 11:45 AM to 12:15 PM",
-  "Monday 12:00 to 12:30 PM",
+  "Monday 11:15 AM to 12:00 PM",
+  "Monday 1:00 to 1:45 PM",
+  "Monday 2:00 to 2:45 PM",
+  "Monday 3:00 to 3:45 PM",
   "None of these work",
 ];
 
@@ -270,11 +268,11 @@ const SECTIONS = [
   ]},
   { title:"Company all team", show:inTeam, questions:[
     { id:"teamTimes", label:"All Team Times", type:"multi", required:true,
-      prompt:"Check every time you can make for company all team", hint:"One hour, every week.", options:ALL_TEAM_TIMES },
+      prompt:"Check every time you can make for company all team", hint:"One hour over lunch, every week. Bring your own lunch.", options:ALL_TEAM_TIMES },
   ]},
   { title:"Juice", show:inJuice, questions:[
     { id:"juiceTimes", label:"JUICE Times", type:"multi", required:true,
-      prompt:"Check every time you can make for JUICE", hint:"Thirty minutes, every week.", options:JUICE_TIMES },
+      prompt:"Check every time you can make for JUICE", hint:"45 minutes, every Monday. We\u2019ll debrief the week\u2019s events here too.", options:JUICE_TIMES },
   ]},
   { title:"Anything else", show:hasRole, questions:[
     { id:"other", label:"Other Times That Work", type:"textarea",
